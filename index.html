@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدرس الأول: أساسيات الجرافيك ديزاين | PyCore Design Studio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --card-2: #182340;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --exam: #a855f7;
+      --gold: #eab308;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top right, #1b1e48, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+      padding: 28px 16px 70px;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(18, 26, 48, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f472b6;
+    }
+
+    .badge {
+      background: rgba(244, 114, 182, 0.14);
+      color: #f9a8d4;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .badge-exam {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.32);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      color: #f472b6;
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    .points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .points li {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    /* مقارنة بصرية سريعة في الشرح */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .sample-card {
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .sample-bad {
+      background: #facc15;
+      color: #fef08a;
+    }
+
+    .sample-good {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .sample-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-exam {
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.32);
+    }
+
+    .btn-hint {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-restart {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    /* استوديو التصميم التفاعلي */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .controls-panel {
+      background: #090e1d;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .swatch:hover {
+      transform: scale(1.08);
+    }
+
+    .swatch.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+    }
+
+    select.design-select,
+    input[type="range"].design-range {
+      width: 100%;
+      background: #121a30;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .canvas-stage {
+      background: #060914;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 250px;
+    }
+
+    .poster-preview {
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px 20px;
+      transition: all 0.25s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .poster-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .poster-title {
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      transition: font-size 0.2s ease;
+    }
+
+    .poster-desc {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+
+    .poster-cta {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .feedback.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .hint-area {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .hint-text {
+      display: none;
+      margin-top: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border-right: 4px solid var(--warn);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #fde68a;
+      font-size: 0.94rem;
+    }
+
+    .hint-warning {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .support-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .support-phone {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #e2e8f0;
+      font-weight: 700;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .certificate-page {
+      display: none;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(18, 26, 48, 0.96), rgba(24, 35, 64, 0.96));
+      border: 2px solid rgba(234, 179, 8, 0.55);
+      border-radius: 24px;
+      padding: 36px 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.45s ease;
+    }
+
+    .cert-seal {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .certificate-page h2 {
+      color: #facc15;
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .cert-box {
+      background: rgba(7, 11, 22, 0.72);
+      border: 1px dashed rgba(234, 179, 8, 0.4);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 18px auto;
+      max-width: 560px;
+    }
+
+    .cert-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .cert-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .send-note {
+      color: #86efac;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 14px;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span>🎨 PyCore Design Academy</span>
+      </div>
+      <span class="badge" id="stage-badge">البرنامج التدريبي • الدرس الأول: جرافيك ديزاين</span>
+    </header>
+
+    <div id="lesson-flow">
+      <!-- مقدمة الدرس -->
+      <section class="card reveal" id="sec-intro">
+        <h1>الدرس الأول: التباين اللوني والتسلسل البصري</h1>
+        <p class="subtitle">
+          أهلاً بك في التدريب العملي لقسم الجرافيك. اقرأ القواعد الأساسية، ثم طبّقها في استوديو التصميم التفاعلي.
+        </p>
+        <p>
+          أهم قاعدتين تجعلان أي تصميم يبدو احترافيًا ومقروءًا من النظرة الأولى هما: <strong>التباين اللوني (Color Contrast)</strong> و<strong>التسلسل البصري (Visual Hierarchy)</strong>.
+        </p>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btn-start-read" onclick="revealSection('sec-concept-1', this)">
+            ابدأ قراءة الشرح ↓
+          </button>
+        </div>
+      </section>
+
+      <!-- الجزء الأول من الشرح -->
+      <section class="card reveal hidden-section" id="sec-concept-1">
+        <h2>1. التباين اللوني (Color Contrast)</h2>
+        <p>
+          التباين يعني وجود فرق واضح بين <strong>لون الخلفية</strong> و<strong>لون النص</strong> حتى يسهل قراءة الرسالة بدون إجهاد للعين:
+        </p>
+        <div class="compare-grid">
+          <div class="sample-card sample-bad">
+            <span class="sample-tag" style="background: rgba(0,0,0,0.2); color: #713f12;">❌ تباين ضعيف</span>
+            <h3>عرض خاص لفترة محدودة</h3>
+            <p style="margin-bottom:0;">نص فاتح جدًا فوق خلفية فاتحة يختفي تقريبًا.</p>
+          </div>
+          <div class="sample-card sample-good">
+            <span class="sample-tag" style="background: rgba(56,189,248,0.2); color: #38bdf8;">✅ تباين احترافي</span>
+            <h3>عرض خاص لفترة محدودة</h3>
+            <p style="margin-bottom:0;">خلفية داكنة مع نص أبيض واضح ومريح للعين.</p>
+          </div>
+        </div>
+        <ul class="points">
+          <li><strong>القاعدة الذهبية:</strong> خلفية داكنة تحتاج نصًا فاتحًا، وخلفية فاتحة تحتاج نصًا داكنًا.</li>
+        </ul>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btn-to-c2" onclick="revealSection('sec-concept-2', this)">
+            التالي ↓
+          </button>
+        </div>
+      </section>
+
+      <!-- الجزء الثاني من الشرح -->
+      <section class="card reveal hidden-section" id="sec-concept-2">
+        <h2>2. التسلسل البصري ومحاذاة النصوص (Hierarchy & Alignment)</h2>
+        <p>
+          العين تقرأ العنصر الأكبر والأكثر وضوحًا أولاً؛ لذلك يجب أن يكون <strong>العنوان الرئيسي</strong> أكبر بوضوح من الوصف الفرعي، وأن تكون المحاذاة منظمة (لليمين في التصاميم العربية أو في المنتصف للكروت القصيرة).
+        </p>
+        <ul class="points">
+          <li><strong>حجم العنوان:</strong> اجعل العنوان الرئيسي واضحًا (من <code>24px</code> إلى <code>32px</code>) ليقود عين المشاهد.</li>
+          <li><strong>لون الزر (CTA):</strong> اجعل لون زر الدعوة لاتخاذ إجراء بارزًا ومتناسقًا مع الخلفية.</li>
+        </ul>
+        <div class="actions-row">
+          <button class="btn btn-success" id="btn-to-tasks" onclick="startTasks(this)">
+            التالي: الانتقال إلى استوديو التصميم ↓
+          </button>
+        </div>
+      </section>
+
+      <!-- استوديو التصميم للمهام -->
+      <section class="card reveal hidden-section" id="sec-editor">
+        <h2 id="task-title">المهمة الأولى (1 من 2)</h2>
+        <p id="task-instruction"></p>
+
+        <div class="studio-grid">
+          <div class="controls-panel">
+            <div class="control-group">
+              <label><span>لون الخلفية</span><span id="task-bg-label"></span></label>
+              <div class="swatch-row" id="task-bg-swatches"></div>
+            </div>
+
+            <div class="control-group">
+              <label><span>لون النص</span><span id="task-text-label"></span></label>
+              <div class="swatch-row" id="task-text-swatches"></div>
+            </div>
+
+            <div class="control-group">
+              <label><span>حجم العنوان الرئيسي</span><span id="task-size-val">16px</span></label>
+              <input
+                type="range"
+                id="task-size-range"
+                class="design-range"
+                min="14"
+                max="32"
+                value="16"
+                oninput="updateTaskPreview()"
+              />
+            </div>
+
+            <div class="control-group">
+              <label><span>محاذاة النص</span></label>
+              <select id="task-align-select" class="design-select" onchange="updateTaskPreview()">
+                <option value="left">يسار (Left)</option>
+                <option value="center">منتصف (Center)</option>
+                <option value="right">يمين (Right)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <div class="poster-preview" id="task-poster">
+              <span class="poster-badge">عرض الأكاديمية</span>
+              <div class="poster-title" id="task-poster-title">دبلومة التصميم الإعلاني</div>
+              <p class="poster-desc">تعلّم بناء الهويات البصرية وتصميم الإعلانات باحترافية.</p>
+              <span class="poster-cta" id="task-poster-cta">احجز مقعدك الآن</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" onclick="checkTaskDesign()">فحص التصميم ✓</button>
+          <button class="btn btn-success" id="next-task-btn" onclick="goNextTask()" disabled>
+            التالي →
+          </button>
+        </div>
+
+        <div class="feedback" id="task-feedback-msg"></div>
+
+        <div class="hint-area">
+          <button class="btn btn-hint" onclick="toggleHint()">💡 عرض التلميح</button>
+          <div class="hint-text" id="hint-box"></div>
+          <p class="hint-warning">
+            معلومة مهمة: لا تستخدم التلميح إلا بعد أن تتعب من التفكير وتحاول بنفسك أولاً؛ المحاولة هي التي تبني مهارة المصمم.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- صفحة الاختبار النهائي المستقلة (بدون تلميح) -->
+    <section class="card hidden-section" id="sec-exam">
+      <h2>الاختبار النهائي - الدرس الأول (جرافيك ديزاين)</h2>
+      <p>
+        صمّم كارت إعلاني احترافي يحقق تباينًا واضحًا، واجعل حجم العنوان <code>26px</code> أو أكبر مع محاذاة لليمين أو المنتصف.
+      </p>
+
+      <div class="studio-grid">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label><span>لون الخلفية</span><span id="exam-bg-label"></span></label>
+            <div class="swatch-row" id="exam-bg-swatches"></div>
+          </div>
+
+          <div class="control-group">
+            <label><span>لون النص</span><span id="exam-text-label"></span></label>
+            <div class="swatch-row" id="exam-text-swatches"></div>
+          </div>
+
+          <div class="control-group">
+            <label><span>حجم العنوان الرئيسي</span><span id="exam-size-val">15px</span></label>
+            <input
+              type="range"
+              id="exam-size-range"
+              class="design-range"
+              min="14"
+              max="32"
+              value="15"
+              oninput="updateExamPreview()"
+            />
+          </div>
+
+          <div class="control-group">
+            <label><span>محاذاة النص</span></label>
+            <select id="exam-align-select" class="design-select" onchange="updateExamPreview()">
+              <option value="left">يسار (Left)</option>
+              <option value="center">منتصف (Center)</option>
+              <option value="right">يمين (Right)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="poster-preview" id="exam-poster">
+            <span class="poster-badge">هوية بصرية</span>
+            <div class="poster-title" id="exam-poster-title">إطلاق الهوية الجديدة</div>
+            <p class="poster-desc">تصميم متكامل يعبر عن قوة العلامة التجارية ووضوح رسالتها.</p>
+            <span class="poster-cta" id="exam-poster-cta">اكتشف المزيد</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-exam" onclick="checkExamDesign()">اعتماد التصميم ✓</button>
+        <button class="btn btn-success" id="finish-exam-btn" onclick="openCertificate()" disabled>
+          التالي →
+        </button>
+      </div>
+
+      <div class="feedback" id="exam-feedback-msg"></div>
+
+      <p class="support-footer">
+        لو فيه أي مشكلة واجهتك كلم المسؤول: <span class="support-phone">+201270223881</span>
+      </p>
+    </section>
+
+    <!-- صفحة الشهادة المستقلة بعد اجتياز الاختبار -->
+    <section class="certificate-page" id="sec-certificate">
+      <div class="cert-seal">🏅 شهادة إتمام معتمدة</div>
+      <h2>شهادة إتمام الدرس الأول</h2>
+      <div class="cert-box">
+        <div class="cert-title">إتمام الدرس الأول في الجرافيك ديزاين (Graphic Design)</div>
+        <p class="cert-sub">
+          تم اجتياز الشرح والمهام التطبيقية والاختبار النهائي للتصميم البصري بنجاح.
+        </p>
+      </div>
+      <p class="send-note">يرجى إرسال الصورة إلى المسؤول</p>
+      <div class="actions-row" style="justify-content: center; margin-top: 22px;">
+        <button class="btn btn-restart" onclick="restartLesson()">إعادة الدرس ↺</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    function revealSection(id, btn) {
+      const sec = document.getElementById(id);
+      sec.classList.remove("hidden-section");
+      requestAnimationFrame(() => {
+        sec.classList.add("visible");
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      if (btn) btn.disabled = true;
+    }
+
+    const bgOptions = [
+      { name: "أصفر فاقع", hex: "#facc15", tone: "light" },
+      { name: "أبيض ناصع", hex: "#f8fafc", tone: "light" },
+      { name: "كحلي داكن", hex: "#0f172a", tone: "dark" },
+      { name: "بنفسجي غامق", hex: "#2e1065", tone: "dark" }
+    ];
+
+    const textOptions = [
+      { name: "أصفر باهت", hex: "#fef08a", tone: "light" },
+      { name: "أبيض صافي", hex: "#ffffff", tone: "light" },
+      { name: "أسود فحمي", hex: "#0f172a", tone: "dark" },
+      { name: "رمادي فاتح جدًا", hex: "#e2e8f0", tone: "light" }
+    ];
+
+    const tasks = [
+      {
+        badge: "البرنامج التدريبي • المهمة 1 من 2",
+        title: "المهمة الأولى (1 من 2): إصلاح التباين اللوني",
+        instruction:
+          "الكارت الحالي غير مقروء لأن لون النص قريب من الخلفية. اختر خلفية داكنة مع نص فاتح (أو خلفية فاتحة مع نص داكن) ليصبح التباين واضحًا.",
+        hint: "اختر مثلاً خلفية <strong>كحلي داكن</strong> مع نص <strong>أبيض صافي</strong>، أو خلفية <strong>أبيض ناصع</strong> مع نص <strong>أسود فحمي</strong>.",
+        nextLabel: "التالي →",
+        initBg: 0,
+        initText: 0,
+        initSize: 22,
+        initAlign: "right",
+        validate: (state) => {
+          const goodContrast = state.bg.tone !== state.text.tone;
+          if (!goodContrast) {
+            return { ok: false, msg: "التباين لا يزال ضعيفًا! اجعل الخلفية داكنة والنص فاتحًا أو العكس." };
+          }
+          return { ok: true, msg: "ممتاز! التباين أصبح واضحًا ومريحًا للعين. اضغط على (التالي)." };
+        }
+      },
+      {
+        badge: "البرنامج التدريبي • المهمة 2 من 2",
+        title: "المهمة الثانية (2 من 2): التسلسل البصري والمحاذاة",
+        instruction:
+          "اجعل التصميم احترافيًا بالكامل: حقق تباينًا لونيًا صحيحًا + كبّر حجم العنوان إلى <code>24px</code> أو أكثر + اضبط المحاذاة على <strong>يمين (Right)</strong>.",
+        hint: "اضبط التباين اللوني، واسحب شريط حجم العنوان إلى <strong>24px</strong> أو أكبر، واختر محاذاة <strong>يمين</strong>.",
+        nextLabel: "التالي: الانتقال إلى الاختبار النهائي →",
+        initBg: 1,
+        initText: 3,
+        initSize: 16,
+        initAlign: "left",
+        validate: (state) => {
+          const goodContrast = state.bg.tone !== state.text.tone;
+          if (!goodContrast) {
+            return { ok: false, msg: "تأكد أولاً من وجود تباين واضح بين الخلفية والنص." };
+          }
+          if (state.size < 24) {
+            return { ok: false, msg: "حجم العنوان صغير؛ اجعله 24px على الأقل لإبراز التسلسل البصري." };
+          }
+          if (state.align !== "right") {
+            return { ok: false, msg: "اضبط محاذاة النص العربي على اليمين (Right) كما هو مطلوب." };
+          }
+          return { ok: true, msg: "رائع جدًا! التصميم متوازن واحترافي. اضغط على (التالي) للاختبار النهائي." };
+        }
+      }
+    ];
+
+    let currentTaskIndex = 0;
+    let currentTaskPassed = false;
+    let examPassed = false;
+
+    let taskState = { bg: bgOptions[0], text: textOptions[0], size: 22, align: "right" };
+    let examState = { bg: bgOptions[0], text: textOptions[0], size: 15, align: "left" };
+
+    function renderSwatches(containerId, items, activeIndex, onSelect) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      items.forEach((item, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch" + (index === activeIndex ? " active" : "");
+        btn.style.backgroundColor = item.hex;
+        btn.title = item.name;
+        btn.onclick = () => {
+          container.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+          btn.classList.add("active");
+          onSelect(item);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function startTasks(btn) {
+      currentTaskIndex = 0;
+      const editorSec = document.getElementById("sec-editor");
+      editorSec.classList.remove("hidden-section");
+      requestAnimationFrame(() => {
+        editorSec.classList.add("visible");
+        editorSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      if (btn) btn.disabled = true;
+      loadTask(0);
+    }
+
+    function loadTask(idx) {
+      currentTaskPassed = false;
+      const t = tasks[idx];
+      document.getElementById("stage-badge").textContent = t.badge;
+      document.getElementById("task-title").textContent = t.title;
+      document.getElementById("task-instruction").innerHTML = t.instruction;
+      document.getElementById("next-task-btn").textContent = t.nextLabel;
+      document.getElementById("next-task-btn").disabled = true;
+
+      const fb = document.getElementById("task-feedback-msg");
+      fb.className = "feedback";
+      fb.textContent = "";
+
+      const hintBox = document.getElementById("hint-box");
+      hintBox.style.display = "none";
+      hintBox.innerHTML = t.hint;
+
+      taskState = {
+        bg: bgOptions[t.initBg],
+        text: textOptions[t.initText],
+        size: t.initSize,
+        align: t.initAlign
+      };
+
+      document.getElementById("task-size-range").value = t.initSize;
+      document.getElementById("task-align-select").value = t.initAlign;
+
+      renderSwatches("task-bg-swatches", bgOptions, t.initBg, (selected) => {
+        taskState.bg = selected;
+        updateTaskPreview();
+      });
+
+      renderSwatches("task-text-swatches", textOptions, t.initText, (selected) => {
+        taskState.text = selected;
+        updateTaskPreview();
+      });
+
+      updateTaskPreview();
+    }
+
+    function updateTaskPreview() {
+      taskState.size = Number(document.getElementById("task-size-range").value);
+      taskState.align = document.getElementById("task-align-select").value;
+
+      document.getElementById("task-bg-label").textContent = taskState.bg.name;
+      document.getElementById("task-text-label").textContent = taskState.text.name;
+      document.getElementById("task-size-val").textContent = `${taskState.size}px`;
+
+      const poster = document.getElementById("task-poster");
+      const title = document.getElementById("task-poster-title");
+      const cta = document.getElementById("task-poster-cta");
+
+      poster.style.backgroundColor = taskState.bg.hex;
+      poster.style.color = taskState.text.hex;
+      poster.style.textAlign = taskState.align;
+      title.style.fontSize = `${taskState.size}px`;
+      cta.style.backgroundColor = taskState.bg.tone === "dark" ? "#38bdf8" : "#0f172a";
+      cta.style.color = taskState.bg.tone === "dark" ? "#0f172a" : "#ffffff";
+    }
+
+    function checkTaskDesign() {
+      const fb = document.getElementById("task-feedback-msg");
+      const nextBtn = document.getElementById("next-task-btn");
+      const res = tasks[currentTaskIndex].validate(taskState);
+
+      if (res.ok) {
+        currentTaskPassed = true;
+        nextBtn.disabled = false;
+        fb.className = "feedback success";
+        fb.textContent = res.msg;
+      } else {
+        currentTaskPassed = false;
+        nextBtn.disabled = true;
+        fb.className = "feedback error";
+        fb.textContent = res.msg;
+      }
+    }
+
+    function toggleHint() {
+      const hintBox = document.getElementById("hint-box");
+      hintBox.style.display = hintBox.style.display === "block" ? "none" : "block";
+    }
+
+    function goNextTask() {
+      if (!currentTaskPassed) return;
+      if (currentTaskIndex + 1 < tasks.length) {
+        currentTaskIndex++;
+        loadTask(currentTaskIndex);
+        document.getElementById("sec-editor").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        openExamPage();
+      }
+    }
+
+    function openExamPage() {
+      examPassed = false;
+      document.getElementById("lesson-flow").classList.add("hidden-section");
+      document.getElementById("sec-certificate").style.display = "none";
+
+      const examSec = document.getElementById("sec-exam");
+      examSec.classList.remove("hidden-section");
+      examSec.classList.add("visible");
+
+      const badge = document.getElementById("stage-badge");
+      badge.textContent = "الاختبار النهائي • الدرس الأول";
+      badge.classList.add("badge-exam");
+
+      document.getElementById("finish-exam-btn").disabled = true;
+      const fb = document.getElementById("exam-feedback-msg");
+      fb.className = "feedback";
+      fb.textContent = "";
+
+      examState = {
+        bg: bgOptions[0],
+        text: textOptions[0],
+        size: 15,
+        align: "left"
+      };
+
+      document.getElementById("exam-size-range").value = 15;
+      document.getElementById("exam-align-select").value = "left";
+
+      renderSwatches("exam-bg-swatches", bgOptions, 0, (selected) => {
+        examState.bg = selected;
+        updateExamPreview();
+      });
+
+      renderSwatches("exam-text-swatches", textOptions, 0, (selected) => {
+        examState.text = selected;
+        updateExamPreview();
+      });
+
+      updateExamPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateExamPreview() {
+      examState.size = Number(document.getElementById("exam-size-range").value);
+      examState.align = document.getElementById("exam-align-select").value;
+
+      document.getElementById("exam-bg-label").textContent = examState.bg.name;
+      document.getElementById("exam-text-label").textContent = examState.text.name;
+      document.getElementById("exam-size-val").textContent = `${examState.size}px`;
+
+      const poster = document.getElementById("exam-poster");
+      const title = document.getElementById("exam-poster-title");
+      const cta = document.getElementById("exam-poster-cta");
+
+      poster.style.backgroundColor = examState.bg.hex;
+      poster.style.color = examState.text.hex;
+      poster.style.textAlign = examState.align;
+      title.style.fontSize = `${examState.size}px`;
+      cta.style.backgroundColor = examState.bg.tone === "dark" ? "#f472b6" : "#0f172a";
+      cta.style.color = examState.bg.tone === "dark" ? "#0f172a" : "#ffffff";
+    }
+
+    function checkExamDesign() {
+      const fb = document.getElementById("exam-feedback-msg");
+      const finishBtn = document.getElementById("finish-exam-btn");
+
+      const goodContrast = examState.bg.tone !== examState.text.tone;
+      const goodSize = examState.size >= 26;
+      const goodAlign = examState.align === "right" || examState.align === "center";
+
+      if (goodContrast && goodSize && goodAlign) {
+        examPassed = true;
+        finishBtn.disabled = false;
+        fb.className = "feedback success";
+        fb.textContent = "تم اعتماد التصميم بنجاح. اضغط على التالي.";
+      } else {
+        examPassed = false;
+        finishBtn.disabled = true;
+        fb.className = "feedback error";
+        fb.textContent = "التصميم لا يطابق معايير الاختبار. راجع التباين وحجم العنوان والمحاذاة وحاول مرة أخرى.";
+      }
+    }
+
+    function openCertificate() {
+      if (!examPassed) return;
+      document.getElementById("sec-exam").classList.add("hidden-section");
+      document.getElementById("lesson-flow").classList.add("hidden-section");
+
+      const badge = document.getElementById("stage-badge");
+      badge.textContent = "مكتمل • الدرس الأول";
+      badge.classList.remove("badge-exam");
+
+      const cert = document.getElementById("sec-certificate");
+      cert.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartLesson() {
+      currentTaskIndex = 0;
+      currentTaskPassed = false;
+      examPassed = false;
+
+      document.getElementById("sec-certificate").style.display = "none";
+      document.getElementById("sec-exam").classList.add("hidden-section");
+      document.getElementById("lesson-flow").classList.remove("hidden-section");
+
+      const badge = document.getElementById("stage-badge");
+      badge.textContent = "البرنامج التدريبي • الدرس الأول: جرافيك ديزاين";
+      badge.classList.remove("badge-exam");
+
+      ["sec-concept-1", "sec-concept-2", "sec-editor"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.classList.add("hidden-section");
+        el.classList.remove("visible");
+      });
+
+      ["btn-start-read", "btn-to-c2", "btn-to-tasks"].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.disabled = false;
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
